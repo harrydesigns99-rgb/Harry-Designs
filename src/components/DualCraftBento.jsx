@@ -35,7 +35,7 @@ const DualCraftBento = ({ onSelectCategory }) => {
   return (
     <section
       id="dual-craft"
-      className="relative w-full bg-transparent text-[#1e1e20] py-16 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 select-none"
+      className="relative w-full bg-transparent text-[#1e1e20] py-20 sm:py-28 md:py-36 px-4 sm:px-6 lg:px-8 select-none"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
@@ -44,7 +44,7 @@ const DualCraftBento = ({ onSelectCategory }) => {
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#8b151b] font-semibold block mb-2 sm:mb-3">
               ✦ DUAL CRAFT • BRAND &amp; UI/UX
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-[#18181b] leading-[1.15]">
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[#18181b] leading-[1.15]">
               Two Sides of One Craft.
             </h2>
             <p className="mt-3 font-sans text-xs sm:text-sm text-[#1e1e20]/75 leading-relaxed font-normal">
@@ -66,7 +66,7 @@ const DualCraftBento = ({ onSelectCategory }) => {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="rounded-3xl bg-white/85 backdrop-blur-xs border border-black/[0.08] p-6 sm:p-9 shadow-[0_12px_36px_-16px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:border-[#b91c1c]/40 transition-colors"
           >
@@ -136,7 +136,7 @@ const DualCraftBento = ({ onSelectCategory }) => {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="rounded-3xl bg-white/85 backdrop-blur-xs border border-black/[0.08] p-6 sm:p-9 shadow-[0_12px_36px_-16px_rgba(0,0,0,0.06)] flex flex-col justify-between hover:border-indigo-400/50 transition-colors"
           >

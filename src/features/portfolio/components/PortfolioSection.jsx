@@ -66,16 +66,16 @@ const PortfolioSection = ({ onSelectProject, onNavigateWork }) => {
   return (
     <section
       id="work"
-      className="relative w-full bg-transparent text-[#1e1e20] py-24 sm:py-32 md:py-36 px-4 sm:px-6 lg:px-8 select-none"
+      className="relative w-full bg-transparent text-[#1e1e20] py-20 sm:py-28 md:py-36 px-4 sm:px-6 lg:px-8 select-none"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Section Header matching shriyap.com */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 pb-6 border-b border-black/[0.08]">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#8b151b] font-bold block mb-2">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#8b151b] font-semibold block mb-2">
               ✦ SELECTED PORTFOLIO
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#18181b] leading-[1.12]">
+            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-[#18181b] leading-[1.12]">
               <WordReveal text="Work I'm proud of" />
             </h2>
           </div>
@@ -223,7 +223,7 @@ const PortfolioSection = ({ onSelectProject, onNavigateWork }) => {
             }}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#1e1e20] hover:bg-black text-[#f5f4f0] font-sans text-xs sm:text-base font-medium tracking-wide transition-all shadow-md hover:shadow-xl cursor-pointer group"
           >
-            <span>Explore Full {allProjects.length}-Project Archive</span>
+            <span>View Complete Studio Archive ({allProjects.length} Projects)</span>
             <span className="text-sm group-hover:translate-x-1 transition-transform">↗</span>
           </button>
         </div>

@@ -42,14 +42,14 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="relative w-full bg-[#7a161c] text-[#f5f4f0] bg-dot-grid-cream py-24 sm:py-32 md:py-40 px-4 sm:px-6 lg:px-8 overflow-hidden select-none"
+      className="relative w-full bg-[#7a161c] text-[#f5f4f0] bg-dot-grid-cream py-20 sm:py-32 md:py-36 px-4 sm:px-6 lg:px-8 overflow-hidden select-none"
     >
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="mb-12 sm:mb-16">
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#FC7A69] font-bold block mb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#FC7A69] font-semibold block mb-2">
             ✦ GET IN TOUCH
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-[#f5f4f0] leading-[1.12]">
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-[-0.03em] text-[#f5f4f0] leading-[1.12]">
             <WordReveal text="Let's build something durable." />
           </h2>
         </div>

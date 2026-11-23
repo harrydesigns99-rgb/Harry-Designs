@@ -14,7 +14,7 @@ const HeroSection = () => {
     'A product & brand designer who loves shaping complex challenges into intuitive solutions';
   const heroSubline =
     profile.heroSubline ||
-    'Visual Designer at TCS • Crafting intuitive digital experiences & strategic brand identities';
+    'Visual Designer at TCS • Bridging brand identity systems & enterprise digital products';
   const heroBadgeIcon = profile.heroBadgeIcon || '';
   const heroBadgeText = profile.heroBadgeText || '';
 
@@ -85,9 +85,17 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-[1.95rem] xs:text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] text-[#18181b] font-normal tracking-tight leading-[1.18] sm:leading-[1.12] max-w-4xl lg:max-w-5xl mx-auto"
+          className="font-serif text-[1.95rem] xs:text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] text-[#18181b] font-normal tracking-[-0.03em] leading-[1.18] sm:leading-[1.12] max-w-4xl lg:max-w-5xl mx-auto"
         >
-          {heroHeadline}
+          {typeof heroHeadline === 'string' && heroHeadline.includes('intuitive') ? (
+            <>
+              {heroHeadline.split('intuitive')[0]}
+              <span className="italic font-light text-[#18181b]">intuitive</span>
+              {heroHeadline.split('intuitive')[1]}
+            </>
+          ) : (
+            heroHeadline
+          )}
         </motion.h1>
 
         {/* 3. Subline with TCS Role (Clean, concise on mobile) */}

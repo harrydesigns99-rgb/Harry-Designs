@@ -39,12 +39,12 @@ const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative w-full bg-[#7a161c] text-[#f5f4f0] bg-dot-grid-cream py-16 sm:py-32 md:py-40 px-4 sm:px-6 lg:px-8 overflow-hidden select-none"
+      className="relative w-full bg-[#7a161c] text-[#f5f4f0] bg-dot-grid-cream py-20 sm:py-32 md:py-36 px-4 sm:px-6 lg:px-8 overflow-hidden select-none"
     >
       <div className="max-w-6xl mx-auto">
         {/* Editorial Manifesto Statement */}
         <div className="max-w-5xl">
-          <p className="font-serif text-xl xs:text-2xl sm:text-5xl md:text-6xl lg:text-[4.4rem] font-normal tracking-tight leading-[1.25] sm:leading-[1.1] text-[#f5f4f0]">
+          <p className="font-serif text-xl xs:text-2xl sm:text-5xl md:text-6xl lg:text-[4.4rem] font-normal tracking-[-0.03em] leading-[1.25] sm:leading-[1.1] text-[#f5f4f0]">
             Good design doesn&apos;t ask people to adapt to the brand. It understands how they already live, then{' '}
             <span className="italic font-light text-white underline decoration-[#FC7A69] underline-offset-8">
               finds its place
@@ -59,7 +59,7 @@ const AboutSection = () => {
               onClick={toggleExpanded}
               className="inline-flex items-center gap-3 px-6 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#1e1e20] hover:bg-black text-[#f5f4f0] font-sans text-xs sm:text-base font-medium tracking-wide transition-all shadow-xl hover:shadow-2xl cursor-pointer group"
             >
-              <span>{isExpanded ? 'Close Studio Details' : 'More About Me'}</span>
+              <span>{isExpanded ? 'Close Studio Philosophy' : 'Explore Studio Philosophy'}</span>
               <svg
                 width="18"
                 height="18"

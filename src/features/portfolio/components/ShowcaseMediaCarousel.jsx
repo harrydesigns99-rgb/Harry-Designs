@@ -229,6 +229,23 @@ const ShowcaseMediaCarousel = ({
           </div>
         </div>
       )}
+
+      {/* Subtle Auto-Scroll Horizon Progress Bar */}
+      {isMulti && autoPlay && (
+        <div className="absolute bottom-0 inset-x-0 h-[2px] bg-white/15 z-20 overflow-hidden pointer-events-none">
+          <motion.div
+            key={`${safeIndex}-${isPaused}`}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: isPaused ? undefined : 1 }}
+            transition={{
+              duration: (interval || 3800) / 1000,
+              ease: 'linear',
+            }}
+            style={{ originX: 0 }}
+            className={`h-full ${isPaused ? 'bg-white/40' : 'bg-[#FC7A69]'}`}
+          />
+        </div>
+      )}
     </div>
   );
 };

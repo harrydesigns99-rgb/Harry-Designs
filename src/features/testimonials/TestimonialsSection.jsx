@@ -39,14 +39,14 @@ const TestimonialsSection = () => {
   return (
     <section
       id="testimonials"
-      className="relative w-full bg-transparent text-[#1e1e20] py-16 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-black/[0.08] select-none"
+      className="relative w-full bg-transparent text-[#1e1e20] py-20 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-black/[0.08] select-none"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="mb-10 sm:mb-16">
-          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#8b151b] font-bold block mb-2">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#8b151b] font-semibold block mb-2">
             ✦ ENDORSEMENTS &amp; IMPACT
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#18181b] leading-[1.12]">
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-[#18181b] leading-[1.12]">
             What partners say
           </h2>
         </div>

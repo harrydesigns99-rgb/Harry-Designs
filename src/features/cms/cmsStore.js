@@ -27,7 +27,7 @@ export const DEFAULT_PROFILE = {
   name: 'Hariharan S',
   heroGreeting: "Hello, I'm Hariharan",
   heroHeadline: 'A product & brand designer who loves shaping complex challenges into intuitive solutions',
-  heroSubline: 'Visual Designer at TCS • Crafting intuitive digital experiences & strategic brand identities',
+  heroSubline: 'Visual Designer at TCS • Bridging brand identity systems & enterprise digital products',
   heroBadgeText: '',
   heroBadgeIcon: '',
   role: 'Brand Identity Architect & Creative UI/UX Designer',

@@ -9,7 +9,7 @@ const Footer = () => {
 
   return (
     <footer className="w-full bg-[#1e1e20] text-[#f5f4f0] py-12 px-4 sm:px-6 lg:px-8 border-t border-black/20 select-none">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
         <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FC7A69] animate-pulse" />
