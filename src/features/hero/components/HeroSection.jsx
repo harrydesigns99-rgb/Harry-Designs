@@ -1,170 +1,75 @@
-import { motion } from 'framer-motion';
-import { sound } from '@/utils/audio';
+import { useRef, useState } from 'react';
 import StudioShuttle from '@/components/StudioShuttle';
-import HeroToolConstellation, { HeroToolMobileDock } from './HeroToolConstellation';
 import { useCMS } from '@/features/cms';
+import { PORTFOLIO_ITEMS } from '@/features/portfolio/data/portfolioData';
 
-const HeroSection = () => {
-  const cms = useCMS();
-  const profile = cms.profile || {};
+function PrintDeck({ items }) {
+  const [position, setPosition] = useState(0);
+  const start = useRef(null);
+  const dragged = useRef(false);
+  const count = items.length;
+  if (!count) return null;
+  const index = position % count;
+  const current = items[index];
+  const turn = delta => setPosition(i => (i + delta + count) % count);
+  function tilt(e) {
+    if (e.pointerType !== 'mouse') return;
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--yaw', ((e.clientX-box.left)/box.width-.5)*22+'deg');
+    e.currentTarget.style.setProperty('--pitch', (.5-(e.clientY-box.top)/box.height)*18+'deg');
+  }
+  return <div className="print-deck" role="region" aria-label="Featured projects" onKeyDown={e=>{
+    if (e.key==='ArrowLeft') turn(-1);
+    if (e.key==='ArrowRight') turn(1);
+  }}>
+    <div className="prints" onPointerMove={tilt} onPointerLeave={e=>{
+      e.currentTarget.style.removeProperty('--yaw');
+      e.currentTarget.style.removeProperty('--pitch');
+    }}>
+      {Array.from({length:Math.min(3,count)},(_,depth)=>{
+        const project=items[(index+depth)%count];
+        return <a key={project.id} href={'/project/'+project.id} className={'proof layer-'+depth}
+          aria-hidden={depth!==0} tabIndex={depth ? -1 : 0} draggable={false}
+          onPointerDown={e=>{
+            start.current=e.clientX;
+            dragged.current=false;
+            if(e.pointerType==='touch') e.currentTarget.setPointerCapture(e.pointerId);
+          }} onPointerCancel={()=>{start.current=null}} onPointerUp={e=>{
+            if(start.current===null) return;
+            const distance=e.clientX-start.current;
+            start.current=null;
+            if(Math.abs(distance)>40){dragged.current=true; turn(distance<0?1:-1)}
+          }} onClick={e=>{if(dragged.current && e.detail) e.preventDefault()}}>
+          <img draggable={false} src={project.image || project.images?.[0]} alt={project.title}/>
+          <span>{project.category} <b>↗</b></span>
+        </a>
+      })}
+    </div>
+    <div className="proof-controls">
+      <button aria-label="Previous project" onClick={()=>turn(-1)} disabled={count<2}>←</button>
+      <div aria-live="polite"><small>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</small><br/><a href={'/project/'+current.id} className="hover:underline underline-offset-4">{current.title} ↗</a></div>
+      <button aria-label="Next project" onClick={()=>turn(1)} disabled={count<2}>→</button>
+    </div>
+  </div>
+}
 
-  const heroGreeting = profile.heroGreeting || "Hello, I'm Hariharan";
-  const heroHeadline =
-    profile.heroHeadline ||
-    'A product & brand designer who loves shaping complex challenges into intuitive solutions';
-  const heroSubline =
-    profile.heroSubline ||
-    'Visual Designer at TCS • Bridging brand identity systems & enterprise digital products';
-  const heroBadgeIcon = profile.heroBadgeIcon || '';
-  const heroBadgeText = profile.heroBadgeText || '';
-
-  const handleScrollCue = () => {
-    sound.playClick();
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return (
-    <section
-      id="introduction"
-      className="relative min-h-[92svh] sm:min-h-screen w-full flex flex-col items-center justify-center pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 md:px-8 overflow-hidden select-none"
-    >
-      {/* Floating Studio Telemetry Shuttle (Docked HUD Capsule) */}
-      <StudioShuttle />
-
-      {/* Floating Minimal Frosted Glass Tool Constellation (Figma, Ps, Ai, Id, Pr, XD) */}
-      <HeroToolConstellation />
-
-      {/* ========================================================================= */}
-      {/* ARCHITECTURAL TECHNICAL GRID FRAME WITH SOFT ARCHED DOME (MATCHES REFERENCE) */}
-      {/* ========================================================================= */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none">
-        <div className="relative w-full max-w-6xl h-full flex flex-col items-center justify-center">
-          {/* Arched Architectural Canvas */}
-          <div className="absolute inset-x-2 sm:inset-x-6 md:inset-x-10 top-12 sm:top-16 bottom-8 sm:bottom-12 rounded-t-[100px] sm:rounded-t-[180px] md:rounded-t-[260px] border-t border-x border-black/[0.06] bg-white/[0.4] overflow-hidden shadow-[0_20px_80px_-20px_rgba(0,0,0,0.02)]">
-            {/* Crisp Square Technical Grid */}
-            <div
-              className="absolute inset-0 opacity-70"
-              style={{
-                backgroundImage: `
-                  linear-gradient(to right, rgba(0, 0, 0, 0.055) 1px, transparent 1px),
-                  linear-gradient(to bottom, rgba(0, 0, 0, 0.055) 1px, transparent 1px)
-                `,
-                backgroundSize: '56px 56px',
-                backgroundPosition: 'center top',
-              }}
-            />
-
-            {/* Subtle Radial Gradient Vignette to blend edges */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  'radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(245,244,240,0.45) 75%, #f5f4f0 100%)',
-              }}
-            />
-          </div>
-        </div>
+export default function HeroSection() {
+  const cms=useCMS();
+  const profile=cms.profile || {};
+  const items=(cms.projects?.length ? cms.projects : PORTFOLIO_ITEMS).filter(p=>p.published!==false && p.showInLivePage!==false && (p.image || p.images?.length));
+  const headline=profile.heroHeadline || 'A product & brand designer who loves shaping complex challenges into intuitive solutions';
+  const [role,...detail]=headline.split(' who ');
+  const [job,...description]=(profile.heroSubline || 'Visual Designer at TCS • Bridging brand identity systems & enterprise digital products').split('•');
+  return <section id="introduction">
+    <StudioShuttle />
+    <div className="folio-intro">
+      <div className="folio-copy">
+        <p className="salute">{profile.heroGreeting || "Hello, I'm Hariharan"}</p>
+        <h1>{role.split(' & ').map((part,i)=><span key={i}>{i>0 && <i> &amp; </i>}{part}</span>)}{detail.length>0 && <small> who {detail.join(' who ')}</small>}</h1>
+        <p className="folio-job"><strong>{job}</strong>{description.join(' • ')}{profile.heroBadgeText && <span> {profile.heroBadgeIcon} {profile.heroBadgeText}</span>}</p>
+        <div className="folio-actions">{['work','about'].map((id,i)=><button key={id} onClick={()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>{i?'About me':'Explore work'} {i?'↘':'↓'}</button>)}</div>
       </div>
-
-      {/* ========================================================================= */}
-      {/* CENTERED EDITORIAL HERO CONTENT (MATCHES REFERENCE SCREENSHOT) */}
-      {/* ========================================================================= */}
-      <div className="relative z-10 w-full max-w-4xl lg:max-w-5xl mx-auto text-center px-2 sm:px-6 flex flex-col items-center">
-        {/* 1. Greeting: "Hello, I'm Neel" / "Hello, I'm Hariharan" */}
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-[#37373a] text-base sm:text-lg md:text-xl font-normal tracking-normal mb-3 sm:mb-5"
-        >
-          {heroGreeting}
-        </motion.p>
-
-        {/* 2. Main Large Headline in High-End Contemporary Serif */}
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-[1.95rem] xs:text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] text-[#18181b] font-normal tracking-[-0.03em] leading-[1.18] sm:leading-[1.12] max-w-4xl lg:max-w-5xl mx-auto"
-        >
-          {typeof heroHeadline === 'string' && heroHeadline.includes('intuitive') ? (
-            <>
-              {heroHeadline.split('intuitive')[0]}
-              <span className="italic font-light text-[#18181b]">intuitive</span>
-              {heroHeadline.split('intuitive')[1]}
-            </>
-          ) : (
-            heroHeadline
-          )}
-        </motion.h1>
-
-        {/* 3. Subline with TCS Role (Clean, concise on mobile) */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 sm:mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-2 text-center text-xs sm:text-sm md:text-base text-[#52525b] font-sans font-normal max-w-3xl leading-relaxed"
-        >
-          {/* Mobile optimized concise kicker vs desktop full detail */}
-          <span className="sm:hidden font-medium text-[#3f3f46]">
-            Visual Designer at TCS • Brand &amp; Digital Products
-          </span>
-          <span className="hidden sm:inline">
-            {heroSubline}
-          </span>
-
-          {heroBadgeText ? (
-            <span className="inline-flex items-center gap-1.5 align-middle px-2.5 py-0.5 rounded-lg bg-white/95 border border-black/10 shadow-2xs text-[#18181b] font-medium text-xs sm:text-sm">
-              {heroBadgeIcon && (
-                <span className="w-4 h-4 rounded bg-[#1e1e20] flex items-center justify-center text-white text-[10px] font-bold shadow-2xs">
-                  {heroBadgeIcon}
-                </span>
-              )}
-              <span>{heroBadgeText}</span>
-            </span>
-          ) : null}
-        </motion.div>
-
-        {/* 4. Mobile Tool Dock: all 6 tools floating together on mobile view */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="sm:hidden mt-5 w-full flex justify-center"
-        >
-          <HeroToolMobileDock />
-        </motion.div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* SUBTLE MINIMALIST SCROLL CUE */}
-      {/* ========================================================================= */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.45 }}
-        className="absolute bottom-6 sm:bottom-8 inset-x-0 flex flex-col items-center justify-center gap-1.5 z-10"
-      >
-        <button
-          type="button"
-          onClick={handleScrollCue}
-          aria-label="Scroll to about section"
-          className="group flex flex-col items-center gap-1.5 cursor-pointer text-[#18181b]/35 hover:text-[#18181b] transition-colors"
-        >
-          <div className="w-5 h-8 rounded-full border border-black/20 group-hover:border-black/50 flex items-start justify-center p-1 transition-colors">
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-1 h-1 rounded-full bg-[#18181b]"
-            />
-          </div>
-          <span className="font-mono text-[9px] uppercase tracking-widest text-[#18181b]/40 group-hover:text-[#18181b] transition-colors">
-            SCROLL
-          </span>
-        </button>
-      </motion.div>
-    </section>
-  );
-};
-
-export default HeroSection;
+      <PrintDeck items={items}/>
+    </div>
+  </section>
+}
