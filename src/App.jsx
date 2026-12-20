@@ -120,12 +120,12 @@ function App() {
             <div className="relative z-10 bg-transparent">
               <Navbar />
               <HeroSection />
-              <DualCraftBento />
-              <AboutSection />
               <PortfolioSection
                 onSelectProject={(project) => navigateToProject(project.id)}
                 onNavigateWork={navigateToWork}
               />
+              <DualCraftBento />
+              <AboutSection />
               <KineticTicker />
               <TestimonialsSection />
               <ContactSection />
